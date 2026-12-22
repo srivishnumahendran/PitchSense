@@ -1,0 +1,4 @@
+round1 before-41b63d8 {"threads": 2, "s_per_frame": 6.16, "cpu_s_per_frame": 11.124, "throttled_s": 62.6} | others: gs-rollouts:609.47% 
+round1 opt {"threads": 2, "s_per_frame": 3.574, "cpu_s_per_frame": 6.262, "throttled_s": 165.3} | others: gs-rollouts:610.23% 
+round2 before-41b63d8 {"threads": 2, "s_per_frame": 2.934, "cpu_s_per_frame": 5.611, "throttled_s": 11.5} | others: gs-rollouts:600.44% 
+round2 opt {"threads": 2, "s_per_frame": 2.8, "cpu_s_per_frame": 5.381, "throttled_s": 13.1} | others: gs-rollouts:601.24% 

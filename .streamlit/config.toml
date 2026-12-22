@@ -1,0 +1,17 @@
+[server]
+headless = true
+# Upload cap in MB for local runs. In Docker the entrypoint overrides it from
+# PITCHSENSE_MAX_UPLOAD_MB, which the app also enforces.
+maxUploadSize = 100
+maxMessageSize = 200
+enableXsrfProtection = true
+enableCORS = true
+fileWatcherType = "none"
+runOnSave = false
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = false

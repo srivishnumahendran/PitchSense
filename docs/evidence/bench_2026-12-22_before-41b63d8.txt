@@ -1,0 +1,64 @@
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/tmp/ultralytics/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+{
+ "clip": "croatia_8s.mp4",
+ "frames_rendered": 200,
+ "model_load_s": 1.8,
+ "phase_s": {
+  "analysis": 576.9,
+  "stabilizing": 0.3,
+  "render": 50.6,
+  "encoding": 56.1
+ },
+ "total_s": 698.1,
+ "s_per_frame_analysis": 2.885,
+ "cpu_user_s": 1262.1,
+ "cpu_sys_s": 34.6,
+ "peak_rss_python_mb": 1791.0,
+ "peak_rss_children_mb": 1791.0,
+ "cgroup_memory_peak_mb": 2528,
+ "ball_frames": 3,
+ "homography_frames": {
+  "fresh": 200
+ },
+ "output_mb": 12.1,
+ "videos": {
+  "annotated_video.mp4": {
+   "codec": "h264",
+   "frames": 200,
+   "duration_s": 8.0,
+   "width": 1920,
+   "height": 1080
+  },
+  "deep_analysis.mp4": {
+   "codec": "h264",
+   "frames": 200,
+   "duration_s": 8.0,
+   "width": 1920,
+   "height": 1080
+  },
+  "final_draft.mp4": {
+   "codec": "h264",
+   "frames": 200,
+   "duration_s": 8.0,
+   "width": 1920,
+   "height": 1080
+  },
+  "full_pitch_debug_map.mp4": {
+   "codec": "h264",
+   "frames": 200,
+   "duration_s": 8.0,
+   "width": 1630,
+   "height": 1112
+  },
+  "keypoint_annotations.mp4": {
+   "codec": "h264",
+   "frames": 200,
+   "duration_s": 8.0,
+   "width": 1920,
+   "height": 1080
+  }
+ },
+ "temp_leftovers": []
+}

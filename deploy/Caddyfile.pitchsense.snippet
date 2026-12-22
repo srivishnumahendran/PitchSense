@@ -1,0 +1,20 @@
+	# ---- PitchSense: separate Compose project in /opt/pitchsense, served at /pitchsense/ ----
+	# Paste inside the shared site block next to the other apps. NOT applied anywhere yet.
+	# The prefix is NOT stripped: Streamlit runs with PITCHSENSE_BASE_PATH=pitchsense and serves
+	# its pages, static assets, media/downloads and the WebSocket (/pitchsense/_stcore/stream)
+	# under that prefix. Caddy proxies the WebSocket upgrade automatically.
+	redir /pitchsense /pitchsense/ 308
+	handle /pitchsense/* {
+		header {
+			# Streamlit needs inline styles and blob:/data: media; the theme loads the Inter font from
+			# Google Fonts. Checked in Chrome through deploy/local-proxy (docs/DEPLOYMENT.md).
+			Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; font-src 'self' data: https://fonts.gstatic.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+			Permissions-Policy "camera=(), microphone=(), geolocation=()"
+			X-Content-Type-Options nosniff
+			Referrer-Policy no-referrer
+			X-Frame-Options DENY
+			-Server
+		}
+		reverse_proxy pitchsense:8501
+	}
+	# ---- end PitchSense ----

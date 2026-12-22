@@ -1,0 +1,20 @@
+# Runtime dependencies (top-level). Exact, container-verified versions are in
+# requirements.lock.txt; use that for reproducible installs.
+#
+# CPU-only PyTorch keeps the image small. For a CUDA machine install torch /
+# torchvision from the matching PyTorch index instead.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.16.0
+torchvision==0.29.2
+ultralytics==8.4.251        # checkpoints were saved by 8.3.222–8.4.53; YOLO26 needs >= 8.4
+lap==0.5.14                 # ByteTrack assignment (otherwise ultralytics pip-installs it at runtime)
+opencv-python-headless==5.1.0.95
+numpy==2.5.5
+streamlit==1.68.0
+plotly==7.2.0
+scikit-learn==1.10.0
+matplotlib==3.11.2
+pandas==3.1.2
+pillow==13.0.0
+PyYAML==6.0.5
+# System requirement (not pip): ffmpeg + ffprobe with libx264 for browser-playable MP4 output.

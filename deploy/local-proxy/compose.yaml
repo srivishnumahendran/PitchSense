@@ -1,0 +1,34 @@
+# Local test of PitchSense behind Caddy at http://127.0.0.1:8088/pitchsense/ (not for servers).
+# Port 8088, not 8080: on the Mac used for verification, Chrome's WebSocket to host port 8080 was
+# closed with 1002 "invalid opcode" while the identical stack on any other port worked.
+#   docker compose -f deploy/local-proxy/compose.yaml up -d
+name: pitchsense-local-proxy
+
+services:
+  pitchsense:
+    image: pitchsense:${PITCHSENSE_TAG:-latest}
+    restart: unless-stopped
+    env_file:
+      - ../app.env.example
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m
+    volumes:
+      - data:/data
+      - ${PITCHSENSE_DEMO_CACHE:-../../demo_cache}:/app/demo_cache:ro
+    deploy:
+      resources:
+        limits: { memory: 3g, cpus: "2", pids: 256 }
+
+  caddy:
+    image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    depends_on: [pitchsense]
+    ports:
+      - "127.0.0.1:${PITCHSENSE_PROXY_PORT:-8088}:8080"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../Caddyfile.pitchsense.snippet:/etc/caddy/pitchsense.snippet:ro
+
+volumes:
+  data:

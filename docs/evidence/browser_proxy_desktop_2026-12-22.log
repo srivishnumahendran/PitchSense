@@ -1,0 +1,13 @@
+PASS [4.5s] desktop: app loads
+PASS [5.7s] desktop: fake .mp4 rejected — Clip rejected: Not a recognised video file (expected MP4, MOV, WebM, MKV or AVI content).
+PASS [286.3s] desktop: live upload → processing → finished — progress text seen: Analysis, Render, Encoding
+PASS [289.3s] desktop: Match Centre shows Data Quality (Live result)
+PASS [292.1s] desktop: live output video plays — currentTime 0.00→2.50s of 3.00s, 1920x1080
+PASS [292.3s] desktop: download MP4 — live_final_draft.mp4 1017073 B
+PASS [292.8s] desktop: download tracking ZIP — live_pitchsense_tracking.zip 18323 B
+PASS [298.5s] desktop: demo loads with cached label
+PASS [298.9s] desktop: demo Match Centre labelled Cached demo
+PASS [302.1s] desktop: demo video plays — currentTime 0.00→2.50s of 8.00s, 1920x1080
+PASS [302.2s] desktop: demo tracking ZIP download — 77531 B
+PASS [302.2s] desktop: no uncaught page errors
+PASS [302.2s] desktop: no CSP violations, WebSocket under base path — ws=ws://127.0.0.1:8088/pitchsense/_stcore/stream

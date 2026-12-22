@@ -1,0 +1,30 @@
+# Local rehearsal of the shared-proxy route: plain HTTP on :8080, same server timeouts and
+# site-wide body limit as the TraceLens Caddyfile, and the PitchSense snippet imported verbatim.
+{
+	admin off
+	auto_https off
+	servers {
+		timeouts {
+			read_header 10s
+			read_body 5m
+			write 5m
+			idle 2m
+		}
+		protocols h1 h2
+	}
+}
+
+:8080 {
+	request_body {
+		max_size 25MB
+	}
+	# Same as the shared site block (WebSocket verified to work through it, Caddy 2.11.9).
+	encode zstd gzip
+
+	import /etc/caddy/pitchsense.snippet
+
+	handle {
+		respond "Not found" 404
+	}
+	log
+}

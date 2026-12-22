@@ -1,0 +1,14 @@
+{
+  "test": "scripts/e2e/longjob.js through deploy/local-proxy (Caddy 2.11.9, timeouts read_header 10s / read_body 5m / write 5m / idle 2m) at /pitchsense/",
+  "image": "pitchsense:prep (working tree of this commit)",
+  "limits": "Compose: 3 GiB memory, 2 CPU, 256 pids, read-only root",
+  "clip": "8 s, 1920x1080, 25 fps, 200 frames (not committed)",
+  "app_log": {"job_slot_acquired": "03:12:50 UTC", "job_slot_released": "03:24:06 UTC (success=True)", "jobs_started": 1},
+  "job_wall_s_approx": 676,
+  "websocket_close_events_during_job": 0,
+  "outputs_verified": "5 x H.264, 200 frames, 8.0 s each (ffprobe in /data volume)",
+  "memory": {"peak_whole_container_bytes": 3221225472, "limit_bytes": 3221225472, "memory_events": {"max": 383, "oom": 0, "oom_kill": 0}, "idle_after_job_cgroup_mib": 2341, "idle_after_job_anon_mib": 1809},
+  "contention": "other container at ~500-690% CPU for the first ~150 s, then 0%",
+  "script_result": "exit 1 AFTER the job finished: playback check selected a hidden <video>; selector fixed afterwards",
+  "caddy": "one recovered 'http: panic serving ... nil pointer' (IdleTimeoutWriter.FlushError) at 03:25:11 UTC when the crashed script's browser was killed; health stayed 200"
+}

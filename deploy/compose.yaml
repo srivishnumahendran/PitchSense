@@ -1,0 +1,40 @@
+# PitchSense as its own Compose project (e.g. /opt/pitchsense). NOT deployed anywhere yet:
+# public deployment is deferred by the owner. See docs/DEPLOYMENT.md before using this on a server.
+#   .env     (600): PITCHSENSE_TAG                     (Compose interpolation only)
+#   app.env  (600): limits / base path, from app.env.example (PitchSense needs no secrets at runtime)
+name: pitchsense
+
+services:
+  pitchsense:
+    image: pitchsense:${PITCHSENSE_TAG:?set PITCHSENSE_TAG in .env}
+    restart: unless-stopped
+    # One replica: the job slot (PITCHSENSE_MAX_CONCURRENT_JOBS) is per process. Never scale this service.
+    env_file:
+      - app.env
+    ports:
+      # Loopback only; a reverse proxy on the same host publishes it. Behind a proxy that shares a
+      # Docker network (like the TraceLens Caddy), remove this and join that network instead.
+      - "127.0.0.1:${PITCHSENSE_HOST_PORT:-8501}:8501"
+    read_only: true
+    tmpfs:
+      - /tmp:size=256m          # Ultralytics/matplotlib/torch caches only; job files live in /data
+    volumes:
+      - pitchsense_data:/data   # job outputs (pruned to PITCHSENSE_KEEP_JOBS / _JOB_MAX_AGE_H)
+      # Optional, only with rights to the footage: cached demo bundles, read-only.
+      # - ./demo_cache:/app/demo_cache:ro
+    stop_grace_period: 30s
+    oom_score_adj: 500          # on a shared host, the kernel kills this before co-hosted apps
+    deploy:
+      resources:
+        limits:
+          # Measured (docs/PERFORMANCE.md): ~1.6 GiB idle with models loaded, ~2.3 GiB container peak
+          # during one job. 2 GiB without swap was OOM-killed.
+          memory: 3g
+          cpus: "2"
+          pids: 256
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+
+volumes:
+  pitchsense_data:

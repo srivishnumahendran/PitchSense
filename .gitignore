@@ -1,0 +1,51 @@
+runs/*
+outputs/*
+datasets/*
+*/train*
+
+# ── Python / tooling ─────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# ── Secrets & local configuration (never commit) ─────────────────
+.env
+.env.*
+!.env.example
+# Server-side runtime config for deploy/compose.yaml (copy of deploy/app.env.example)
+deploy/app.env
+clearml.conf
+*.pem
+*.key
+id_rsa*
+secrets/
+
+# ── Runtime / generated data ────────────────────────────────────
+# Uploaded clips, per-job results and the demo-cache backup are local state.
+runtime/
+jobs/
+demo_cache.bak*/
+/workspace/
+
+# Local test clips (broadcast footage) and Playwright deps for scripts/e2e
+scripts/clips/
+scripts/e2e/node_modules/
+scripts/e2e/package-lock.json
+
+# ── Model weights and footage (never committed; see ATTRIBUTION.md / README) ──
+# Fetch the four runtime models with scripts/fetch_models.py.
+*.pt
+*.pth
+*.onnx
+data/
+output/
+demo_cache/
+*.mp4
+*.webm
+*.mkv
+*.avi
+*.mov

@@ -1,0 +1,2 @@
+# Test tooling (CI and local development).
+pytest==8.4.2

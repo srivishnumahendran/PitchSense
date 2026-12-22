@@ -1,0 +1,24 @@
+# Allow-list: only what the image needs. In particular, of the 23 checkpoints
+# in models/ only the four runtime weights (and their hash manifest) are sent.
+*
+!app/
+!scripts/setup_demo_cache.py
+!scripts/smoke_test_demo_cache.py
+!scripts/check_secrets.py
+!tests/
+!pytest.ini
+!requirements.txt
+!requirements.lock.txt
+!requirements-dev.txt
+!.streamlit/
+!docker/
+!models/runtime-models.sha256
+!models/keypoint_model/26n_pipeline/no_aug/weights/best.pt
+!models/player_model/best.pt
+!models/segmentation/best.pt
+!models/ball_model/yolo26_best.pt
+**/__pycache__
+**/*.pyc
+**/.DS_Store
+app/*.pt
+app/*.ipynb
