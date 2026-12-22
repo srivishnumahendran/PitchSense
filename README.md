@@ -57,7 +57,7 @@ I took the original computer-vision pipeline and Streamlit app and made them a r
 - **Measurement:** before/after benchmarks, an output-equality check and memory profiles, with hardware and contention recorded ([docs/PERFORMANCE.md](docs/PERFORMANCE.md)).
   - One change I tested, sizing threads to the CPU quota, gave **no measurable speed-up**, and it is reported as such.
 
-Public deployment is deferred for now; the app is deployment-ready.
+Public deployment is deferred for now; the app is deployment-ready. Milestone 1 is closed; the questions left open for the deployment review are listed in [docs/MILESTONES.md](docs/MILESTONES.md).
 
 ---
 
